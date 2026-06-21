@@ -11,6 +11,12 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 ## [Unreleased]
 
 ### Added
+- `POST /api/auth/signup` and `POST /api/auth/login` — email/password auth with bcrypt hashing and JWT (7-day expiry)
+- `authenticate` middleware — Bearer token verification, attaches `userId` to request
+- `POST /api/groups` — create a group, returns an 8-character invite code
+- `POST /api/groups/join` — join a group via invite code (enforces one-group-per-user limit)
+- `GET /api/groups/me` — fetch current user's group and member list
+- Integration test suite: 14 tests across auth and groups routes (Jest + Supertest, real Postgres)
 - Root-level ESLint 8 + Prettier config covering both `frontend/` and `backend/` source trees
 - `docker-compose.yml` — Postgres 16 (with healthcheck), backend, and frontend services for local dev
 - `.env.example` — full template for all required environment variables (DATABASE_URL, JWT_SECRET, AWS, Hugging Face, PORT, VITE_API_BASE_URL)
