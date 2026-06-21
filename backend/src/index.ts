@@ -7,7 +7,6 @@ import { postsRouter } from './routes/posts';
 import { uploadsRouter } from './routes/uploads';
 
 const app = express();
-const PORT = process.env.PORT ?? 4000;
 
 app.use(cors());
 app.use(express.json());
@@ -21,8 +20,12 @@ app.get('/health', (_req, res) => {
   res.json({ data: { status: 'ok' } });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
 export { app };
+
+// Only bind to a port when run directly — not when imported by tests
+if (require.main === module) {
+  const PORT = process.env.PORT ?? 4000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
