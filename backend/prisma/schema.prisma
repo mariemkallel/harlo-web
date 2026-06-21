@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String
+  createdAt    DateTime @default(now())
+
+  memberships      Membership[]
+  statusPosts      StatusPost[]
+  acknowledgements Acknowledgement[]
+}
+
+model Group {
+  id         String   @id @default(cuid())
+  name       String
+  inviteCode String   @unique
+  createdAt  DateTime @default(now())
+
+  memberships Membership[]
+  statusPosts StatusPost[]
+}
+
+model Membership {
+  id       String   @id @default(cuid())
+  userId   String
+  groupId  String
+  joinedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
+}
+
+enum PostCategory {
+  QUIET_REQUEST
+  AWAY_TRAVEL
+  NEED_A_FAVOUR
+  GENERAL_NOTE
+}
+
+enum PostStatus {
+  ACTIVE
+  EXPIRED
+}
+
+model StatusPost {
+  id        String       @id @default(cuid())
+  userId    String
+  groupId   String
+  category  PostCategory
+  message   String
+  photoUrl  String?
+  expiresAt DateTime
+  createdAt DateTime     @default(now())
+  status    PostStatus   @default(ACTIVE)
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group            Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  acknowledgements Acknowledgement[]
+}
+
+model Acknowledgement {
+  id           String   @id @default(cuid())
+  statusPostId String
+  userId       String
+  createdAt    DateTime @default(now())
+
+  statusPost StatusPost @relation(fields: [statusPostId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([statusPostId, userId])
+}

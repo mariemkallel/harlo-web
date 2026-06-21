@@ -1,0 +1,28 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import { authRouter } from './routes/auth';
+import { groupsRouter } from './routes/groups';
+import { postsRouter } from './routes/posts';
+import { uploadsRouter } from './routes/uploads';
+
+const app = express();
+const PORT = process.env.PORT ?? 4000;
+
+app.use(cors());
+app.use(express.json());
+
+app.use('/api/auth', authRouter);
+app.use('/api/groups', groupsRouter);
+app.use('/api/posts', postsRouter);
+app.use('/api/uploads', uploadsRouter);
+
+app.get('/health', (_req, res) => {
+  res.json({ data: { status: 'ok' } });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+export { app };
