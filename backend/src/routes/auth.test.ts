@@ -6,9 +6,6 @@ beforeEach(async () => {
   await prisma.user.deleteMany();
 });
 
-afterAll(async () => {
-  await prisma.$disconnect();
-});
 
 describe('POST /api/auth/signup', () => {
   it('creates a user and returns a token', async () => {
