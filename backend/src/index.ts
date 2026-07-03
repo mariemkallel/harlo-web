@@ -5,6 +5,7 @@ import { authRouter } from './routes/auth';
 import { groupsRouter } from './routes/groups';
 import { postsRouter } from './routes/posts';
 import { uploadsRouter } from './routes/uploads';
+import { startExpiryJob } from './jobs/expiry-job';
 
 const app = express();
 
@@ -24,6 +25,7 @@ export { app };
 
 // Only bind to a port when run directly — not when imported by tests
 if (require.main === module) {
+  startExpiryJob();
   const PORT = process.env.PORT ?? 4000;
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
