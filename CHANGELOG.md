@@ -10,7 +10,25 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## [Unreleased]
 
-### Added
+### Added (Week 2 — Posts backend)
+- `POST /api/posts` — create a status post (message, category, expiresAt, optional photoUrl); tone-check runs server-side before every post
+- `GET /api/posts` — list active posts for the current user's group, ordered soonest-expiring first
+- `GET /api/posts/:id` — fetch a single post; returns 404 if the post belongs to a different group
+- `POST /api/posts/:id/acknowledge` — mark a post as seen (idempotent upsert; poster cannot acknowledge their own post)
+- `DELETE /api/posts/:id` — poster can delete their own post early; returns 403 for anyone else
+- `expiry-job` — `node-cron` task running every minute, flips `status: ACTIVE → EXPIRED` on posts past their `expiresAt`
+- `tone-check-service` — stub always returning `{ flagged: false }`; Hugging Face Inference API wired in Week 4
+- 10 new integration tests (posts routes); full suite now 24 tests
+
+### Added (Week 1 — Frontend auth)
+- `/signup` page — name/email/password form; on success redirects to `/login` (not auto-logged-in)
+- `/login` page — email/password form; shows green confirmation banner when arriving from signup
+- `AuthContext` + `AuthProvider` — JWT and user persisted to `localStorage` (`harlo_token`, `harlo_user`)
+- `ProtectedRoute` — redirects unauthenticated users to `/login`
+- Dashboard placeholder at `/` — shows user display name and logout button
+- `api/auth.ts` — typed `fetch` wrappers for signup and login against the backend's `{data}/{error}` shape
+
+### Added (Week 0 — Backend auth & groups + scaffold)
 - `POST /api/auth/signup` and `POST /api/auth/login` — email/password auth with bcrypt hashing and JWT (7-day expiry)
 - `authenticate` middleware — Bearer token verification, attaches `userId` to request
 - `POST /api/groups` — create a group, returns an 8-character invite code

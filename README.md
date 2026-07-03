@@ -48,15 +48,15 @@ See [`docs/spec.md`](docs/spec.md) for the full specification and [`docs/decisio
 ## Getting Started
 
 ```bash
-git clone https://github.com/<your-username>/harlo.git
-cd harlo
+git clone https://github.com/mariemkallel/harlo-web.git
+cd harlo-web
 cp .env.example .env        # fill in your values
 docker-compose up -d db     # start Postgres
 cd backend && npm install && npx prisma migrate dev && npm run dev
 cd ../frontend && npm install && npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173)
+Open [http://localhost:3000](http://localhost:3000)
 
 ---
 
