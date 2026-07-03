@@ -1,3 +1,5 @@
+import { apiFetch } from './client';
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000';
 
 type PostCategory = 'QUIET_REQUEST' | 'AWAY_TRAVEL' | 'NEED_A_FAVOUR' | 'GENERAL_NOTE';
@@ -36,14 +38,14 @@ function authHeaders(token: string) {
 }
 
 async function listPosts(token: string): Promise<Post[]> {
-  const res = await fetch(`${BASE_URL}/api/posts`, { headers: authHeaders(token) });
+  const res = await apiFetch(`${BASE_URL}/api/posts`, { headers: authHeaders(token) });
   const json = await res.json();
   if (!res.ok) throw new Error(json.error ?? 'Failed to fetch posts');
   return json.data as Post[];
 }
 
 async function createPost(token: string, payload: CreatePostPayload): Promise<Post> {
-  const res = await fetch(`${BASE_URL}/api/posts`, {
+  const res = await apiFetch(`${BASE_URL}/api/posts`, {
     method: 'POST',
     headers: authHeaders(token),
     body: JSON.stringify(payload),
@@ -54,7 +56,7 @@ async function createPost(token: string, payload: CreatePostPayload): Promise<Po
 }
 
 async function acknowledgePost(token: string, postId: string): Promise<void> {
-  const res = await fetch(`${BASE_URL}/api/posts/${postId}/acknowledge`, {
+  const res = await apiFetch(`${BASE_URL}/api/posts/${postId}/acknowledge`, {
     method: 'POST',
     headers: authHeaders(token),
   });
@@ -63,7 +65,7 @@ async function acknowledgePost(token: string, postId: string): Promise<void> {
 }
 
 async function deletePost(token: string, postId: string): Promise<void> {
-  const res = await fetch(`${BASE_URL}/api/posts/${postId}`, {
+  const res = await apiFetch(`${BASE_URL}/api/posts/${postId}`, {
     method: 'DELETE',
     headers: authHeaders(token),
   });

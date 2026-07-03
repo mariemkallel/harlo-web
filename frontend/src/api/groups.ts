@@ -1,3 +1,5 @@
+import { apiFetch } from './client';
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000';
 
 interface GroupMember {
@@ -18,7 +20,7 @@ function authHeaders(token: string) {
 }
 
 async function createGroup(token: string, name: string): Promise<Group> {
-  const res = await fetch(`${BASE_URL}/api/groups`, {
+  const res = await apiFetch(`${BASE_URL}/api/groups`, {
     method: 'POST',
     headers: authHeaders(token),
     body: JSON.stringify({ name }),
@@ -29,7 +31,7 @@ async function createGroup(token: string, name: string): Promise<Group> {
 }
 
 async function joinGroup(token: string, inviteCode: string): Promise<Group> {
-  const res = await fetch(`${BASE_URL}/api/groups/join`, {
+  const res = await apiFetch(`${BASE_URL}/api/groups/join`, {
     method: 'POST',
     headers: authHeaders(token),
     body: JSON.stringify({ inviteCode }),
@@ -40,7 +42,7 @@ async function joinGroup(token: string, inviteCode: string): Promise<Group> {
 }
 
 async function getMyGroup(token: string): Promise<Group> {
-  const res = await fetch(`${BASE_URL}/api/groups/me`, {
+  const res = await apiFetch(`${BASE_URL}/api/groups/me`, {
     headers: authHeaders(token),
   });
   const json = await res.json();
