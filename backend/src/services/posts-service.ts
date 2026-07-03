@@ -1,6 +1,7 @@
 import { PostCategory } from '@prisma/client';
 import { prisma } from '../lib/prisma';
 import { checkTone } from './tone-check-service';
+import { notifyNewPost, notifyAcknowledgement } from './notifications-service';
 
 interface CreatePostInput {
   userId: string;
@@ -35,6 +36,8 @@ async function createPost(input: CreatePostInput) {
       acknowledgements: { select: { userId: true } },
     },
   });
+
+  await notifyNewPost(post);
 
   return { post, tone: toneResult };
 }
@@ -83,11 +86,18 @@ async function acknowledgePost(userId: string, postId: string) {
   if (post.status === 'EXPIRED') throw new Error('POST_EXPIRED');
   if (post.userId === userId) throw new Error('CANNOT_ACK_OWN_POST');
 
-  return prisma.acknowledgement.upsert({
+  const existing = await prisma.acknowledgement.findUnique({
     where: { statusPostId_userId: { statusPostId: postId, userId } },
-    create: { statusPostId: postId, userId },
-    update: {},
   });
+  if (existing) return existing;
+
+  const ack = await prisma.acknowledgement.create({
+    data: { statusPostId: postId, userId },
+  });
+
+  await notifyAcknowledgement(post, userId);
+
+  return ack;
 }
 
 export { createPost, listActivePosts, getPost, deletePost, acknowledgePost };

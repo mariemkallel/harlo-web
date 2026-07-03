@@ -5,6 +5,7 @@ import { getMyGroup, type Group } from '../api/groups';
 import { PostCard } from '../components/PostCard';
 import { CreatePostForm } from '../components/CreatePostForm';
 import { GroupOnboarding } from '../components/GroupOnboarding';
+import { NotificationBell } from '../components/NotificationBell';
 
 export function DashboardPage() {
   const { token, user, clearAuth } = useAuth();
@@ -65,6 +66,7 @@ export function DashboardPage() {
               {group.name} · invite: <span className="font-mono">{group.inviteCode}</span>
             </span>
           )}
+          <NotificationBell />
           <span className="text-gray-500">{user?.displayName}</span>
           <button onClick={clearAuth} className="text-gray-400 hover:text-gray-600 transition-colors">
             Sign out

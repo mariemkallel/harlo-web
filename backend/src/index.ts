@@ -5,6 +5,7 @@ import { authRouter } from './routes/auth';
 import { groupsRouter } from './routes/groups';
 import { postsRouter } from './routes/posts';
 import { uploadsRouter } from './routes/uploads';
+import { notificationsRouter } from './routes/notifications';
 import { startExpiryJob } from './jobs/expiry-job';
 
 const app = express();
@@ -16,6 +17,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/groups', groupsRouter);
 app.use('/api/posts', postsRouter);
 app.use('/api/uploads', uploadsRouter);
+app.use('/api/notifications', notificationsRouter);
 
 app.get('/health', (_req, res) => {
   res.json({ data: { status: 'ok' } });
