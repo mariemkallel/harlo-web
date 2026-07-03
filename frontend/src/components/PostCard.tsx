@@ -85,6 +85,14 @@ export function PostCard({ post, onDelete, onAcknowledge }: PostCardProps) {
         )}
       </div>
 
+      {post.photoUrl && (
+        <img
+          src={post.photoUrl}
+          alt="Post photo"
+          className="w-full rounded-lg object-cover max-h-64"
+        />
+      )}
+
       <div className="flex items-center justify-between text-xs text-gray-400">
         <span>
           {post.user.displayName} · {timeUntil(post.expiresAt)}
@@ -101,7 +109,9 @@ export function PostCard({ post, onDelete, onAcknowledge }: PostCardProps) {
                 : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
           }`}
         >
-          {alreadyAcked ? '✓ Got it' : `Got it${post.acknowledgements.length > 0 ? ` · ${post.acknowledgements.length}` : ''}`}
+          {alreadyAcked
+            ? '✓ Got it'
+            : `Got it${post.acknowledgements.length > 0 ? ` · ${post.acknowledgements.length}` : ''}`}
         </button>
       </div>
     </div>
