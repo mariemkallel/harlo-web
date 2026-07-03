@@ -32,6 +32,7 @@ async function createPost(input: CreatePostInput) {
     },
     include: {
       user: { select: { id: true, displayName: true } },
+      acknowledgements: { select: { userId: true } },
     },
   });
 
