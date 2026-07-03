@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { setUnauthorizedHandler } from '../api/client';
 
 interface AuthUser {
   id: string;
@@ -44,6 +45,10 @@ function AuthProvider({ children }: { children: ReactNode }) {
     setToken(null);
     setUser(null);
   }
+
+  useEffect(() => {
+    setUnauthorizedHandler(clearAuth);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, token, setAuth, clearAuth }}>

@@ -2,5 +2,6 @@
 .env.local
 backend/.env
 backend/.env.local
+backend/.env.test
 frontend/.env
 frontend/.env.local
