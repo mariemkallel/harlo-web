@@ -14,9 +14,11 @@ model User {
   displayName  String
   createdAt    DateTime @default(now())
 
-  memberships      Membership[]
-  statusPosts      StatusPost[]
-  acknowledgements Acknowledgement[]
+  memberships            Membership[]
+  statusPosts            StatusPost[]
+  acknowledgements       Acknowledgement[]
+  notifications          Notification[]    @relation("NotificationRecipient")
+  notificationsTriggered Notification[]    @relation("NotificationActor")
 }
 
 model Group {
@@ -67,6 +69,7 @@ model StatusPost {
   user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   group            Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
   acknowledgements Acknowledgement[]
+  notifications    Notification[]
 }
 
 model Acknowledgement {
@@ -79,4 +82,25 @@ model Acknowledgement {
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([statusPostId, userId])
+}
+
+enum NotificationType {
+  NEW_POST
+  POST_ACKNOWLEDGED
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  actorId   String
+  postId    String
+  type      NotificationType
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user  User       @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor User       @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+  post  StatusPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
 }

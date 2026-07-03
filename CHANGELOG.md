@@ -10,6 +10,14 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## [Unreleased]
 
+### Added (Week 3 — In-app notifications)
+- `Notification` model — recipient (`userId`), actor (`actorId`), `postId`, `type` (`NEW_POST` | `POST_ACKNOWLEDGED`), `read` flag
+- Creating a post notifies every other member of the group; acknowledging a post notifies the poster
+- `GET /api/notifications` — latest 50 notifications for the current user plus an unread count
+- `POST /api/notifications/:id/read` and `POST /api/notifications/read-all` — mark notifications as read
+- `NotificationBell` component in the dashboard header — unread badge, dropdown feed, polls every 20s
+- 6 new integration tests (notifications routes); full suite now 30 tests
+
 ### Added (Week 2 — Posts backend)
 - `POST /api/posts` — create a status post (message, category, expiresAt, optional photoUrl); tone-check runs server-side before every post
 - `GET /api/posts` — list active posts for the current user's group, ordered soonest-expiring first
