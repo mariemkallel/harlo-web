@@ -2,8 +2,8 @@
 
 **Type:** Solo indie project
 **Author:** Mariam Kallel
-**Status:** v1 planning
-**Last updated:** June 2026
+**Status:** v1 in progress (Week 2 complete — posts backend, frontend auth)
+**Last updated:** July 2026
 
 ---
 
